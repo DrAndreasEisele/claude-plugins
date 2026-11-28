@@ -2,7 +2,7 @@
 name: setup
 description: This skill should be used when the user wants to switch on the tab-clock plugin — "set up tab-clock", "show Claude's status in my terminal tab", "show a timer in the tab", "richte die Tab-Uhr ein". It finds the user's setup, makes the one-time settings the plugin cannot make by itself after a single confirmation, and ends with a list of every change.
 metadata:
-  version: 0.5.0
+  version: 0.5.1
 ---
 
 # Set up tab-clock
@@ -95,6 +95,8 @@ the plugin already puts the folder in the title, and VS Code would show it a
 second time in smaller type behind it. If a description is already set,
 remove only `${cwdFolder}` or `${cwd}` from it (and a `${separator}` it
 leaves dangling) and keep the rest; if nothing remains, use the line above.
+The backup of this file, made before the first edit, holds the original
+value: `/tab-clock:remove` restores it from there.
 
 | Case | How to tell | File |
 |---|---|---|
@@ -117,8 +119,20 @@ Pick the file from `$SHELL`: `~/.zshrc` for zsh, `~/.bashrc` for bash. Run
 leave this change out. For any other shell, leave it out too. In both cases
 say in the summary that new tabs keep the shell title until the first prompt.
 It changes a shell startup file, so the confirmation names it like every
-other change. The block, appended unchanged — its markers let
-`/tab-clock:remove` take it out again exactly:
+other change. Append the block unchanged, after exactly one empty line (none
+if the file is empty; add a missing final newline first) — the markers and
+that one line let `/tab-clock:remove` take it out again exactly. This command
+does it, with `<file>` the chosen file:
+
+```sh
+f=<file>
+if [ -s "$f" ]; then [ -n "$(tail -c1 "$f")" ] && echo >> "$f"; echo >> "$f"; fi
+cat >> "$f" <<'BLOCK'
+<the block below, without the code fence>
+BLOCK
+```
+
+The block:
 
 ```sh
 # >>> tab-clock >>>

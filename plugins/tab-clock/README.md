@@ -131,8 +131,9 @@ reopen them later — keep showing Claude Code's own title without a clock.
 | `<file>.bak-tab-clock-<time>` next to each changed file | backup before every change | setup and remove |
 | `tab-clock-<user id>/<session>.run`, `.state`, `.done`, `.topic`, `.prompt` in `$XDG_RUNTIME_DIR` (Linux), else `$TMPDIR` (macOS) or `/tmp` | current turn and state of a running session; with topic, the first prompt until Haiku has answered, and the title; deleted when the turn or session ends. The folder is readable only by you; if it belongs to someone else, the plugin does nothing | the hooks and the clock, while they run |
 
-`/tab-clock:remove` takes out the settings and the shell block; it asks about
-the VS Code setting, which may have been there before. `<plugin folder>` is
+`/tab-clock:remove` takes out the settings and the shell block; a VS Code tab
+description that setup shortened is restored from the backup setup made, unless
+you changed it since. `<plugin folder>` is
 `~/.claude/plugins/cache/dr-andreas-eisele/tab-clock/<version>/`.
 Installing a plugin also adds entries that Claude Code itself manages —
 see [Files on your machine](../../README.md#files-on-your-machine) in the main

@@ -1,4 +1,32 @@
 #!/usr/bin/env bash
+# Profile
+#   Purpose:  Shows in the terminal tab whether Claude is working, waiting for you or done, with a
+#             running clock, so you see at a glance whether switching to another task is worth it.
+#   Trigger:  Claude Code hooks UserPromptSubmit, Notification, Stop, StopFailure and SessionEnd
+#             (hooks/hooks.json); from UserPromptSubmit it starts itself detached as the clock
+#             (`tab-clock.sh clock ...`) and, only with "topic" in the format, as the title helper
+#             (`tab-clock.sh topic ...`). `tab-clock.sh check` is called by /tab-clock:setup.
+#   Reads:    the hook input (event, session id, transcript path, folder, prompt); the transcript
+#             (session name, working folder, Esc marker); .git/HEAD of the project for the branch;
+#             TAB_CLOCK_FORMAT and CLAUDE_CODE_DISABLE_TERMINAL_TITLE from the environment.
+#   Does:
+#     - does nothing unless CLAUDE_CODE_DISABLE_TERMINAL_TITLE is set (done by /tab-clock:setup)
+#     - finds the terminal of the Claude process; with no terminal (VS Code panel, desktop app) it
+#       leaves everything alone
+#     - writes the tab title once per second while a turn runs, then once at the end
+#     - keeps state in small files in a run folder only this user can read (see RUN below); a clock
+#       whose turn is no longer the current one, or whose Claude process is gone, quits by itself
+#     - only with "topic" in the format: sends the first meaningful prompt once more to Claude's
+#       Haiku model (`claude -p`) to get a short session title
+#   Result:   The tab title, e.g. "◐ 1:31 · Website ⎇ feature · Topic"; at session end the tab goes
+#             back to the terminal. Writes no log; the run files are deleted when the turn or
+#             session ends.
+#   Limits:   macOS and Linux only; needs a terminal (not the chat panel or desktop app). The
+#             folder is cut at 30 characters, branch at 24, topic at 30. Without "topic" no prompt
+#             leaves the session a second time; with it, the first prompt does. If the run folder
+#             belongs to someone else, the plugin does nothing. tmux and screen show the title only
+#             when configured to.
+#
 # tab-clock — state and running time of a Claude Code session in the terminal tab.
 #
 #   ◐ 1:31 · Website ⎇ feature · Topic    Claude is working, 1 min 31 s so far
