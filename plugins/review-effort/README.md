@@ -2,9 +2,9 @@
 
 Shows the reading time with every longer Claude answer:
 
-![The line 🧠 Review Effort: ~3 min — above the answer in the VS Code panel, at its end in the terminal](assets/review-effort-where.svg)
+![The line 🧠 Review Effort: ~3 min — above the answer in VS Code and the Claude Desktop app, at its end in the terminal](assets/review-effort-where.svg)
 
-VS Code: above the answer · Terminal: at its end, where the screen stops
+VS Code & Claude Desktop: above the answer · Terminal: at its end, where the screen stops
 
 **Why:** before you start reading, you see whether an answer is a quick look
 or needs a proper review slot. You can decide to read it now or later,
