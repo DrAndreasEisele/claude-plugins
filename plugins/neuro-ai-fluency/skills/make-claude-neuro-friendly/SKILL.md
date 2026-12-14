@@ -2,7 +2,7 @@
 name: make-claude-neuro-friendly
 description: This skill should be used when the user wants Claude to adapt to how they work, or to correct that adaptation — "set up Claude for me", "create my output style", "Claude is too verbose", "adjust my profile", "richte Claude auf mich ein", "erstelle meinen Output-Style", "passe mein Profil an". It builds a personal, neuro-friendly output style and a short CLAUDE.md block from a short interview and A/B comparisons drawn from the user's own sessions, and on later runs corrects them in place. In Claude Chat and Cowork it hands over the same rules as text for the instructions field in Settings.
 metadata:
-  version: 0.3.2
+  version: 0.3.3
 ---
 
 # Make Claude neuro-friendly
@@ -310,8 +310,8 @@ and file if missing).
   repairing it.
 - **Personal mode:** check `.claude/settings.json` and
   `.claude/settings.local.json` of the current project. An `outputStyle`
-  there takes precedence — report it, and explain that `/output-style` writes
-  there. Change it only if the user agrees.
+  there takes precedence over the personal one — report it. Change it only
+  if the user agrees.
 - **Project mode, if `<project>` is a Git repository:** check with
   `git check-ignore -q .claude/settings.local.json` that the file is ignored.
   If not, ask whether to add it to `.git/info/exclude` — a local ignore list
@@ -324,10 +324,9 @@ and file if missing).
 - **If a write here is refused** (for example a guard for background
   sessions in Git repositories), do not hand the user a shell command that
   rebuilds the JSON. Tell them instead, for the end of A9: start a new
-  session in this folder and type `/output-style Neuro-Friendly` — Claude
-  Code then writes the setting itself, into this project's
-  `.claude/settings.local.json`. For the recap: `/config` → **Session recap**
-  off.
+  session in this folder, type `/config` and set **Output style** to
+  Neuro-Friendly — Claude Code then writes the setting itself. For the
+  recap: `/config` → **Session recap** off.
 - Do this without commentary. What is active and when comes at the end of A9.
 
 ### A9. Show the result
@@ -347,8 +346,8 @@ and file if missing).
      - something off → run `/neuro-ai-fluency:make-claude-neuro-friendly`
        again and say what bothers you;
      - edit by hand → `<config>/output-styles/neuro-friendly.md`;
-     - switch styles → `/output-style` in the terminal, or in VS Code the
-       `/` menu → Output styles.
+     - switch styles → `/config` → **Output style**; *Default* turns it
+       off.
 
 ## B. Later runs
 
